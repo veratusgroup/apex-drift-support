@@ -1,10 +1,10 @@
 # Apex Drift — Support Site
 
-Static support and privacy policy pages for [Apex Drift](https://github.com/zeusiam/ApexDrift), published via GitHub Pages.
+Static support and privacy policy pages for **Apex Drift** by Veratus Games, published via GitHub Pages.
 
-- Support: [https://zeusiam.github.io/apex-drift-support/](https://zeusiam.github.io/apex-drift-support/)
-- Privacy: [https://zeusiam.github.io/apex-drift-support/privacy.html](https://zeusiam.github.io/apex-drift-support/privacy.html)
+- Support: [https://veratusgroup.github.io/apex-drift-support/](https://veratusgroup.github.io/apex-drift-support/)
+- Privacy: [https://veratusgroup.github.io/apex-drift-support/privacy.html](https://veratusgroup.github.io/apex-drift-support/privacy.html)
 
 ## Contact
 
-oluwaseni.sholanke@gmail.com
+sayhello@veratusgames.com
