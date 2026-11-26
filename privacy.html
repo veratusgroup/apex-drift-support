@@ -27,37 +27,60 @@
   <h2>Short Version</h2>
   <div class="card">
     <ul>
-      <li><strong>We do not collect any personal data from you.</strong></li>
-      <li>The Game has no third-party analytics, no advertising SDKs, no tracking, and does not use the IDFA.</li>
-      <li>Your save data is stored on your device and synchronised to your private iCloud account by Apple — we never see it.</li>
-      <li>Game Center handles leaderboards and achievements. We never see your Apple ID or your Game Center alias outside of public leaderboard rankings.</li>
-      <li>In-app purchases are processed by Apple. We receive only the anonymous transaction confirmation needed to grant your purchase.</li>
+      <li><strong>The Game collects no personal data about you and sends none to us.</strong> The only personal information we ever hold is what you choose to put in an email to us.</li>
+      <li><strong>We run no game server.</strong> The Game makes no network request to us, so nothing about how you play ever reaches us.</li>
+      <li>The Game contains no analytics, advertising or tracking service that collects or transmits anything about you. It does not use the IDFA, and it does not create or store any advertising, device or installation identifier.</li>
+      <li>Your save data stays on your device and is mirrored to your own private iCloud account by Apple — we never see it.</li>
+      <li>Game Center handles leaderboards and receives your achievements. Your Apple ID stays with Apple and is never given to the Game.</li>
+      <li>In-app purchases are processed by Apple and confirmed on your device. We receive no payment details and nothing that identifies you.</li>
     </ul>
   </div>
 
-  <h2>What the Game Does on Your Device</h2>
-  <p>The Game stores the following locally on your device, never transmitted to us:</p>
+  <h2>What the Game Stores on Your Device</h2>
+  <p>The Game keeps a save file on your device. None of it is ever transmitted to us — though, as described below, most of it is also mirrored to your private iCloud account, and your run scores are submitted to Game Center. It holds:</p>
   <ul>
-    <li>Your XP balance, owned ships, equipped ship, and meta-upgrade levels</li>
-    <li>Per-sector best scores and star ratings</li>
-    <li>Game settings (audio, haptics, accessibility preferences)</li>
-    <li>A list of in-app purchase transaction IDs (used to prevent double-grants)</li>
+    <li><strong>Progression and economy</strong> — XP, premium currency, the separate token balances you earn in each survival mode (Onslaught, Endless, God Tier and Rush), owned ships and weapons, your equipped ship and weapon choice, meta-upgrade levels and inventory</li>
+    <li><strong>Campaign progress</strong> — the furthest stage you have cleared overall, the furthest stage you have entered in each sector, your star rating for each sector, and whether the tutorial has been shown to you</li>
+    <li><strong>An interrupted-run snapshot</strong> — if you leave mid-run: the mode, stage, level, run XP, your current hull and shields, and the ship you were flying, so the run can be resumed</li>
+    <li><strong>Small difficulty counters</strong> — such as how many times you have been beaten in the sector you are currently playing. This resets when you reach a new sector.</li>
+    <li><strong>In-app purchase transaction IDs</strong>, used to prevent the same purchase being granted twice</li>
+    <li><strong>Timestamps</strong> recording when each save was written and when each ship was purchased</li>
   </ul>
 
+  <p>Everything else the Game remembers sits in iOS's standard preferences store for this app: your settings (audio, haptics, accessibility and control preferences), your best run score, which one-time tips you have already seen, a local copy of which achievements you have unlocked, and a count of failed Game Center submissions, used to show you an honest status message instead of an empty board.</p>
+
+  <p>Your save is written atomically and we keep one backup copy beside it. If a save ever becomes unreadable the Game renames it aside rather than deleting it, so a copy can remain in the app's own storage until you delete the app.</p>
+
+  <h2>What the Game Reads From Your Device</h2>
+  <p>To lay out the interface correctly the Game reads your screen size, pixel density and safe-area insets, and your system language setting. These are used on your device only and are never transmitted. The Game does not use your camera, microphone, contacts or location, and it asks for no such permission.</p>
+
   <h2>iCloud Save Sync</h2>
-  <p>If you are signed into iCloud on your device, the Game writes the above save data to <em>Apple's iCloud Key-Value Storage</em> so it can be restored across your devices. This data is stored in your private iCloud account — Apple manages it, we have no access to it, and it is never shared with any third party. You can disable cloud sync by signing out of iCloud or by toggling iCloud Drive off for Apex Drift in iOS Settings.</p>
+  <p>If you are signed into iCloud, the Game writes your progression, campaign progress, interrupted-run snapshot, difficulty counters and purchase transaction IDs to <em>Apple's iCloud Key-Value Storage</em>, so they can be restored across your devices. Your best run score and your settings are not part of that sync.</p>
+  <p>This data is stored in your private iCloud account. Apple manages it, we have no access to it, and it is never shared with any third party.</p>
+  <p>You can stop cloud sync by signing out of iCloud, or by turning iCloud Drive off in iOS Settings. Note that Apex Drift uses iCloud Key-Value Storage, which — unlike apps that store documents — has no separate per-app switch in the iCloud settings list.</p>
+  <p>Separately, data we describe as staying on your device is still included in your normal iPhone backup, to iCloud or to a computer. Apple encrypts and controls those backups; we cannot read them.</p>
 
   <h2>Game Center</h2>
-  <p>The Game integrates with <em>Apple's Game Center</em> for leaderboards and achievements. When you complete a run, your score may be submitted to a public leaderboard under your Game Center alias. Apple manages Game Center; we receive only the public leaderboard rankings exposed by Game Center, never your underlying Apple ID. You can opt out by disabling Game Center in iOS Settings.</p>
+  <p>The Game integrates with <em>Apple's Game Center</em> for leaderboards and achievements. When you complete a run, your score may be submitted to a public leaderboard under your Game Center alias. Achievements unlock on your device first and are then sent to Game Center; the Game also keeps its own record on your device of which ones you have unlocked, even if you never sign in.</p>
+  <p>Your Apple ID stays with Apple — Game Center never gives it to the Game. The Game does see your Game Center alias and player ID on your device, and your alias is what other players see on the public board, but none of it is ever sent to us.</p>
+  <p>When you open a leaderboard, Apple also hands the Game the aliases and player identifiers of the players on it, so the board can show real names and tell rows apart. Any player Apple will not name is shown under a call-sign the Game generates on your device. These are held in memory while the board is open, and never stored by us or sent anywhere.</p>
+  <p>The <strong>FRIENDS</strong> tab asks Game Center for the scores and aliases of your Game Center friends. You can opt out of all of this by disabling Game Center in iOS Settings.</p>
 
   <h2>In-App Purchases</h2>
-  <p>All in-app purchases are processed by <em>Apple via StoreKit</em>. We receive only the anonymous transaction receipt needed to verify your purchase and grant the item. We do not collect or store your payment information, billing address, Apple ID, or any other identifying information. Refunds are handled by Apple per their refund policy.</p>
+  <p>All in-app purchases are processed by <em>Apple via StoreKit</em>, through Unity's In-App Purchasing library, which talks only to Apple's App Store and sends nothing to Unity or to us. Each time you open the Game it asks Apple for the current prices of its items — that request goes to Apple, not to us.</p>
+  <p>The purchase is confirmed on your device, and its transaction identifier is written into your save file so the same purchase is never granted twice. The Game keeps the most recent 200 of these identifiers and discards older ones. If you tap <strong>Restore Purchases</strong>, Apple re-checks your purchase history for this app and tells the Game which items you own.</p>
+  <p>We do not collect or store your payment information, billing address, or Apple ID. Refunds are handled by Apple per their refund policy. Apex Drift has no subscriptions. Parents can block or require approval for in-app purchases using Ask to Buy and Screen Time in iOS Settings.</p>
 
-  <h2>Crash Reports</h2>
-  <p>If you have <em>Share With App Developers</em> enabled in iOS Settings → Privacy & Security → Analytics & Improvements, Apple may send us anonymised crash logs. These logs contain no personal information — only stack traces and device model. We use them solely to fix bugs. You can disable this at any time in iOS Settings.</p>
+  <h2>What Apple Tells Us</h2>
+  <p>We receive nothing from the Game itself. Apple separately gives us aggregated sales and usage reports for the app, which do not identify individual players, and — if you have <em>Share With App Developers</em> enabled in iOS Settings → Privacy &amp; Security → Analytics &amp; Improvements — anonymised crash logs containing stack traces and device model. We use those solely to fix bugs. You can turn that off at any time in iOS Settings.</p>
+
+  <h2>Your Data, and How to Remove It</h2>
+  <p>Deleting the app removes the local save and preferences from your device. The iCloud copy is held in your own iCloud account and is managed by Apple. Game Center scores and achievements are removed through Apple, not through us.</p>
+  <p>Because the Game sends us nothing, we hold no account for you and have nothing to delete at our end — apart from any email you have sent us.</p>
+  <p><strong>Veratus Games is the data controller</strong> for any personal data described in this policy. If you are in the UK or the EU you have the right to ask what we hold about you, to get a copy of it, to have it corrected, and to have it erased. Email us at the address below and we will answer within one month. If you are in California, you have equivalent rights of access and deletion, and we do not and will not sell personal information.</p>
 
   <h2>Children's Privacy</h2>
-  <p>The Game does not collect any personal data from any user, including users under the age of 13. The Game is suitable for general audiences. If you believe a child has interacted with the Game in a way that concerns you, please email us.</p>
+  <p>The Game collects no personal data from any user, including users under the age of 13. It does contain in-app purchases and a public Game Center leaderboard that displays a player alias; both are controlled through Apple's Family Sharing, Ask to Buy and Screen Time settings rather than by us. If you believe a child has interacted with the Game in a way that concerns you, please email us.</p>
 
   <h2>Changes to This Policy</h2>
   <p>We may update this policy from time to time — for example, if we add a feature that changes how data is handled. We will update the <em>Effective date</em> at the top and post the new policy on this page. Material changes will be announced in the Game's release notes.</p>
